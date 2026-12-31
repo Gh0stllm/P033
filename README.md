@@ -2,7 +2,7 @@
 
 **Gh0stllm · 31 December 2026 · Working paper v1.0**
 
-[Read the six-page paper](https://ordinals.com/content/3c84dba06c976d20e4637d5a77b1e2f4c8925c33f7d8cc5f0918d9dfaf4fd671i0) · [Bitcoin inscription #128347461](https://ordinals.com/inscription/128347461) · [Related discussion on Delving Bitcoin](https://delvingbitcoin.org/t/3637)
+[One-page image](P033.png) · [Read the six-page paper](https://ordinals.com/content/3c84dba06c976d20e4637d5a77b1e2f4c8925c33f7d8cc5f0918d9dfaf4fd671i0) · [Bitcoin inscription #128347461](https://ordinals.com/inscription/128347461) · [Related discussion on Delving Bitcoin](https://delvingbitcoin.org/t/3637)
 
 Suppose a signed list proves who mined a particular 50 BTC reward. Years later two people can satisfy its original signature check. One wants to pay 12.5 BTC to Harbor. The other wants to pay Orchard. **What can a Bitcoin node learn from the list about which payment the holder approved?**
 

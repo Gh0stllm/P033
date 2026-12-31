@@ -1,0 +1,46 @@
+{
+  "anchored A / A signs": {
+    "accepted": 64,
+    "tested": 64
+  },
+  "anchored A / B signs": {
+    "accepted": 0,
+    "tested": 64
+  },
+  "no anchor / A signs": {
+    "accepted": 0,
+    "tested": 64
+  },
+  "no anchor / B signs": {
+    "accepted": 0,
+    "tested": 64
+  },
+  "self nominated / A": {
+    "accepted": 64,
+    "tested": 64
+  },
+  "self nominated / B": {
+    "accepted": 64,
+    "tested": 64
+  },
+  "optional / proof omitted": {
+    "accepted": 64,
+    "tested": 64
+  },
+  "changed destination / stale approval": {
+    "accepted": 0,
+    "tested": 64
+  },
+  "changed destination / fresh approval": {
+    "accepted": 64,
+    "tested": 64
+  },
+  "anchor updated to B / A signs": {
+    "accepted": 0,
+    "tested": 64
+  },
+  "anchor updated to B / B signs": {
+    "accepted": 64,
+    "tested": 64
+  }
+}

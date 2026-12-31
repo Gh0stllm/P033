@@ -1,0 +1,33 @@
+{
+  "passed": 28,
+  "tests": [
+    "Exhibit prefix matches the published recipient ID",
+    "Node independently verifies three signatures and the reported decisions",
+    "The legacy and public evidence bytes are identical in both cases",
+    "All five rules permit the approved payment",
+    "The first four rules also permit the legacy-only claimant with public evidence",
+    "Requiring the extra approval rejects the legacy-only claimant",
+    "Without any trusted binding the strict policy rejects both cases",
+    "The owner still supplies a genuine signature when the binding is missing",
+    "Changing the PDF digest fails the record check",
+    "Changing the stated recipient fails the record check",
+    "Corrupting the legacy signature fails every policy",
+    "A substitute public key does not match the prior commitment",
+    "A missing commitment rejects even a valid independent signature",
+    "An inventory certificate cannot approve a payment",
+    "A payment signature cannot replace the inventory certificate",
+    "Changing the outpoint invalidates the inventory and payment",
+    "Prior approval fails after changing the destination with a fresh valid legacy signature",
+    "Prior approval fails after changing the amount by one satoshi with a fresh valid legacy signature",
+    "Prior approval fails after changing the fee by one satoshi with a fresh valid legacy signature",
+    "An unbalanced payment fails",
+    "A changed return address fails",
+    "A malformed signature is rejected",
+    "Removing optional evidence leaves the legacy route open",
+    "Invalid payments are rejected before signing",
+    "Maximum simulated payment with exact fee verifies",
+    "Signatures from one wallet do not carry over to a second",
+    "Simulation receipts contain no secret-key fields",
+    "Native verifier rejects a modified receipt"
+  ]
+}

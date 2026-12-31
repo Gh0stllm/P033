@@ -1,0 +1,7 @@
+Header and advertised proof of work verified 00000000000000000001676d55e19f25adeff680da28dbb3afaf7e1c2d778fda
+commit txid and Merkle branch verified b0230884ae2a9077312f3383ae2c5b8bc16527c5e32debdc40eb72d5c1411f6f
+reveal txid and Merkle branch verified 3c84dba06c976d20e4637d5a77b1e2f4c8925c33f7d8cc5f0918d9dfaf4fd671
+BIP 341 single-leaf commitment verified. TapLeaf ca5239b456d0a6250a456e6bf59a8741b2dba6b894d9d93856ac8fe87171d26d
+Exact PDF and output 0 verified 12585 bytes fb2ce8c3470d635750b67cb77f2fed640a41e2e1ed0da28ea46bcfd88d7a6a21
+Reveal wtxid 95ad57c589e6171e563520e1f37ad01387f0acbb9b1f2862a37485c090c5e873
+Offline checks passed. Use --core for the active chain and full witness comparison.

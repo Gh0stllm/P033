@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>P-033 / Bitcoin payment lab</title>
+<style>
+:root{--ink:#172928;--teal:#0b6254;--orange:#c24922;--rule:#d5dcd4;--grey:#526461;--paper:#f7f7f1;--mono:'SFMono-Regular',Consolas,monospace}*{box-sizing:border-box}
+body{font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);margin:0;background:var(--paper)}main,nav,footer{width:min(1140px,93%);margin:auto}
+button,input,select,.choose{font:inherit;color:inherit;border:1px solid #c8cfc8;background:white;border-radius:7px;padding:10px 14px}button,.choose,summary,select{cursor:pointer}input,select{min-width:0;width:100%;font-weight:600}button,.choose{font-size:14px;font-weight:600}button:hover,.choose:hover{background:#ecf1e9}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.choose:focus-within{outline:3px solid #ef923c;outline-offset:2px}
+a{color:var(--teal);text-underline-offset:3px}.micro,nav,footer,.num{font:600 11px/1.55 var(--mono);letter-spacing:.115em;text-transform:uppercase}
+nav,footer,.line,.actions,.side{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:22px 0;border-bottom:1px solid var(--rule)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#127563;margin:0 6px 0 0}.brand{display:flex;gap:12px;align-items:center}.brand b{font-size:14px}
+header{padding:32px 0 24px;display:flex;align-items:end;gap:20px;justify-content:space-between}h1,h2,h3,p{margin:0}
+h1{font:500 clamp(35px,4vw,53px)/1.04 Georgia,serif;letter-spacing:-.042em}header p{max-width:780px;color:var(--grey);margin-top:12px;font-size:16px}
+h2{font-size:19px;letter-spacing:-.025em}h3{font-size:16px;line-height:1.4}.grid{display:grid;grid-template-columns:minmax(285px,32%) 1fr;gap:18px;align-items:start}
+.card,details{border:1px solid var(--rule);background:#fff;border-radius:13px;min-width:0;overflow:hidden}.pad,summary{padding:21px 23px}.muted,.small{color:var(--grey);font-size:14px}.small{font-size:13px}.micro,.num{color:var(--grey)}
+.reward{background:var(--ink);color:white;padding:21px 23px;position:relative;isolation:isolate;overflow:hidden}.reward .micro,.reward .small{color:#b6d5cc}
+.reward svg{position:absolute;right:-30px;top:-6px;z-index:-1;opacity:.74}.reward b{display:block;font:500 37px/1.2 Georgia,serif;letter-spacing:-.04em;margin:7px 0}.reward b span{font:500 18px var(--mono);color:#ffb77a}
+.side{margin-top:14px;font-size:13px}.side span{color:var(--grey)}.side strong{font:500 13px var(--mono)}
+label{display:block;font-size:13px;font-weight:600;margin:13px 0 5px}.cta{background:var(--teal);border-color:var(--teal);color:white;width:100%;margin:16px 0 6px}.cta:hover{background:#06483c}.cta:disabled{opacity:.6}.ghost{background:transparent;color:var(--teal);border:none;text-decoration:underline;text-underline-offset:3px;margin:0 auto;display:block;padding:6px}
+#status{color:var(--orange);font-size:13px}.rules .pad{padding-bottom:14px}.rules .micro{color:var(--orange)}.rules h2{margin:3px 0 5px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.32;text-align:left}th,td{border-top:1px solid #e2e7e1;padding:12px 8px}th:first-child,td:first-child{padding-left:23px}th:not(:first-child),td:not(:first-child){width:21%;text-align:center}thead th{font-weight:600;color:var(--grey);font-size:12px;background:#fafbf8}tbody th{font-weight:600}th small{display:block;font-weight:400;color:var(--grey);margin-top:3px;font-size:12px}.tag{display:inline-flex;gap:5px;align-items:center;justify-content:center;padding:5px 8px;border-radius:5px;font:600 12px var(--mono)}.yes{background:#e5f2ed;color:#0b5f4d}.no{background:#ffe5d8;color:#95300d}
+tr:nth-child(5){background:#f2f8f3}tr:last-child{background:#fcf5ea}tr:nth-child(3) th,tr:last-child th{border-top:1px solid #c7d4ca}.verdict{border-top:1px solid var(--rule);padding:17px 23px;background:#f0f4ee}.verdict p{margin-top:4px;font-size:14px}.note{font-size:13px;margin-top:15px;color:var(--grey)}.foot{margin:16px 0 0;display:grid;gap:12px}details{overflow:visible}summary{font-weight:600;font-size:15px;display:flex;gap:14px;align-items:center;list-style:none;padding-top:16px;padding-bottom:16px}summary:after{content:'+';font-size:20px;margin-left:auto;font-weight:400}summary::-webkit-details-marker{display:none}details[open] summary:after{content:'−'}details .pad{padding-top:0}code{font:13px var(--mono);overflow-wrap:anywhere}.readout{background:#f3f5ef;padding:12px;border-radius:6px;display:block;margin:10px 0}#challenge{border:1px solid #a8cfc1;background:#f0f8f5;color:#174b3f}.actions{justify-content:flex-start;margin-top:14px}.choose{display:inline-block;position:relative;margin:0}.choose input{position:absolute;opacity:0;width:100%;height:100%;inset:0;padding:0;cursor:pointer}.right{white-space:nowrap}.break{overflow-wrap:anywhere}footer{padding:23px 0 32px;color:var(--grey)}#fileStatus{margin-top:10px}#replayResult{margin-top:14px}p+p{margin-top:10px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.pad,.reward,summary{padding:17px}header{padding:22px 0;align-items:start}header .right{display:none}.reward b{font-size:30px}.fields{display:grid;gap:12px;grid-template-columns:1fr 1fr}.cta{margin-top:12px}label{margin-top:9px}.side{margin-top:9px}.cta+button{display:inline}.intro{max-width:100%}th:first-child,td:first-child{padding-left:15px}nav{padding:16px 0}.verdict{padding:14px 15px}.card .pad{padding:16px}}
+@media(max-width:530px){nav,footer{font-size:10px;letter-spacing:.04em}.brand{gap:7px}.brand b{font-size:13px}.desk{display:none}header p{font-size:14px}h1{font-size:36px}.fields{gap:8px}td,th{padding:11px 4px}th:first-child{padding-left:10px}thead th{font-size:11px}tbody th{font-size:13px}th small{font-size:11px}.tag{font-size:11px;gap:2px;padding:5px}.tag i{display:none}.grid{gap:12px}.micro{font-size:10px}.side strong{font-size:12px}input,select{font-size:16px;padding:10px 6px}summary{font-size:14px;gap:7px}.num{font-size:10px}#new{margin:auto;display:block}}
+</style>
+</head>
+<body>
+<nav><div class="brand"><svg width="29" height="28" viewBox="0 0 31 28" aria-hidden="true"><path fill="#d55725" d="M0 0h13L7 14H0zm17 0h14l-7 14h-14z"/><path fill="#116959" d="M7 16h16l-6 12H1z"/></svg><b>P-033</b> / Payment lab</div><span><i class="dot"></i> Offline<span class="desk"> · Synthetic funds</span></span></nav>
+<main>
+<header><div><h1>Who approved this payment?</h1><p>Suppose two people can supply the same valid legacy signature. Only one has the owner’s permission. Can a historical email help Bitcoin tell them apart?</p></div><button class="right" id="export" disabled>Save test receipt ↓</button></header>
+<section class="grid">
+<div class="card">
+<div class="reward">
+<svg width="180" height="160" viewBox="0 0 180 160" fill="none" stroke="#6da997" stroke-width=".8" aria-hidden="true">ART</svg>
+<div class="micro">Simulated mining reward</div><b>50.0000 <span>BTC</span></b><div class="small" id="id">Creating a test output…</div></div>
+<div class="pad"><h2>Build a test payment</h2>
+<div class="fields">
+<div><label for="dest">Destination</label><select id="dest"><option>Harbor</option><option>Orchard</option><option>Ridge</option></select></div>
+<div><label for="amount">Amount in BTC</label><input id="amount" value="12.5" maxlength="12" inputmode="decimal" autocomplete="off"></div>
+</div>
+<div class="side"><span>Fixed fee</span><strong>1,000 sat</strong></div><div class="side"><span>Change to wallet</span><strong id="change">—</strong></div>
+<button class="cta" id="run" disabled>Run both cases →</button>
+<div role="status" id="status">Preparing disposable keys…</div>
+<button id="new" class="ghost">Generate new wallet</button>
+<p class="note">The model assumes the legacy signature can be supplied by either party. It reuses one test signature. No quantum computer, real keys or Bitcoin network required.</p>
+</div></div>
+<div class="card rules"><div class="pad"><div id="round" class="micro">Verification results</div>
+<h2 id="caption">One payment, six cases</h2>
+<p class="muted">Each column tests the same payment separately. The second person has all public records and a valid legacy signature.</p></div>
+<table><thead><tr><th scope="col">What the verifier requires</th><th scope="col">Owner</th><th scope="col">Other<br>claimant</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<div class="verdict" aria-live="polite"><h3 id="summary">Running the signature checks…</h3><p id="explanation"></p></div></div>
+</section>
+<section class="foot">
+<details id="test"><summary><span class="num">01</span> Try changing the destination after approval</summary><div class="pad">
+<p class="muted">Keep the owner’s original ML-DSA approval and change only the destination. Generate a new legacy signature for that change. Does the old approval still work?</p>
+<div class="actions"><button id="challenge">Test a different recipient</button><button id="fresh" hidden>Approve the new destination</button></div>
+<div id="replayResult" role="status"></div></div></details>
+<details id="evidence"><summary><span class="num">02</span> Check the court exhibit and its limits</summary><div class="pad">
+<p>In the April 26, 2011 handover, the first visible OpenPGP recipient ID matches the block labelled “Gavin” in Martti Malmi’s February 22 email 260. Anyone with the public key could address a message to that recipient. An inner signature remains unverified.</p>
+<code class="readout" id="prefix"></code>
+<p>The P-033 row checks a supplied exhibit fingerprint and recipient ID against pinned values. The signed inventory in rows 3–5 is a separate fictional record. The visible exhibit supplies neither a link to this test output nor a payment approval.</p>
+<p class="small"><a target="_blank" rel="noreferrer" href="https://storage.courtlistener.com/recap/gov.uscourts.flsd.521536/gov.uscourts.flsd.521536.829.2.pdf">Court PDF, filing 829-2</a> · <a target="_blank" rel="noreferrer" href="https://mmalmi.github.io/satoshi/#email-260">Malmi archive</a> · <a target="_blank" rel="noreferrer" href="https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637/1">Faycal’s discussion, §§1.3 and 1.5</a></p>
+<code class="readout" id="pdfhash"></code>
+<label class="choose">Compare a local copy of P-033<input type="file" id="file" accept=".pdf,application/pdf"></label><div id="fileStatus" role="status" class="small">Optional. Select the public PDF only. The browser checks the file locally.</div>
+</div></details>
+<details id="receipt"><summary><span class="num">03</span> Inspect the signatures and export the receipt</summary><div class="pad">
+<p>These are real signatures over a fictional payment format. The first four rules allow both cases to supply identical evidence. The last two cases require a separate ML-DSA-65 signature covering the output, destination, amount, change and fee.</p>
+<div id="sizes" class="readout break"></div>
+<p class="small">Shared evidence fingerprint, including the test inventory and legacy signature</p><code class="readout" id="hashes"></code>
+<p class="small">Hypothetical prior commitment to the wallet’s ML-DSA public key</p><code class="readout" id="commit"></code>
+<p>The demo creates this commitment at setup and supplies it as trusted data in cases 3–5. Case 6 removes it, even though the wallet can still sign. No such binding has been established for Satoshi’s rewards. Requiring this signature would change the wallet and the spending rules.</p>
+<div class="actions"><button id="export2">Save test receipt ↓</button><span class="small">Public test data only. Use verify.mjs in the source package.</span></div></div></details>
+</section>
+<noscript>Open the saved HTML file in a browser with JavaScript enabled.</noscript>
+</main>
+<footer><span>P-033 / Research prototype · 01</span><span>Local only · No real transfers</span></footer>
+<script>JSBUNDLE</script>
+</body></html>
